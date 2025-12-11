@@ -1,8 +1,5 @@
 package testtask.shift.shopapi.model;
 
-import lombok.Getter;
-import lombok.Setter;
-
 import javax.persistence.*;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -13,24 +10,14 @@ public abstract class Product implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(name = "id", nullable = false)
-    @Getter
-    @Setter
     private Long id;
 
-    @Getter
-    @Setter
     private String seriesNumber;
 
-    @Getter
-    @Setter
     private String producer;
 
-    @Getter
-    @Setter
     private BigDecimal price;
 
-    @Getter
-    @Setter
     private Long numberOfProductsInStock;
 
     public Product() {
@@ -48,6 +35,46 @@ public abstract class Product implements Serializable {
         this.seriesNumber = seriesNumber;
         this.producer = producer;
         this.price = price;
+        this.numberOfProductsInStock = numberOfProductsInStock;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getSeriesNumber() {
+        return seriesNumber;
+    }
+
+    public void setSeriesNumber(String seriesNumber) {
+        this.seriesNumber = seriesNumber;
+    }
+
+    public String getProducer() {
+        return producer;
+    }
+
+    public void setProducer(String producer) {
+        this.producer = producer;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public Long getNumberOfProductsInStock() {
+        return numberOfProductsInStock;
+    }
+
+    public void setNumberOfProductsInStock(Long numberOfProductsInStock) {
         this.numberOfProductsInStock = numberOfProductsInStock;
     }
 }

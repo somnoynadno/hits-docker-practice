@@ -43,10 +43,11 @@ public class LaptopController {
 
     @Operation(summary = "Create new laptop")
     @ApiResponses(value = {
-            @ApiResponse(responseCode = "200", description = "New laptop was created",
+            @ApiResponse(responseCode = "201", description = "New laptop was created",
                     content = @Content(schema = @Schema(implementation = Laptop.class)))})
     @PostMapping(value = "/add", produces = "application/json")
-    public Laptop createNewHLaptop(@RequestBody Laptop newLaptop) {
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.CREATED)
+    public Laptop createNewLaptop(@RequestBody Laptop newLaptop) {
         return laptopService.save(newLaptop);
     }
 
