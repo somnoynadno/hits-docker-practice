@@ -1,7 +1,5 @@
 package testtask.shift.shopapi.model.hdd;
 
-import lombok.Getter;
-import lombok.Setter;
 import testtask.shift.shopapi.model.Product;
 
 import javax.persistence.Entity;
@@ -9,8 +7,6 @@ import java.math.BigDecimal;
 
 @Entity
 public class HardDrive extends Product {
-    @Getter
-    @Setter
     private double capacity;
 
     public HardDrive(Long id, String seriesNumber, String producer, BigDecimal price, Long numberOfProductsInStock, double capacity) {
@@ -25,5 +21,13 @@ public class HardDrive extends Product {
 
     public HardDrive() {
 
+    }
+
+    public double getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(double capacity) {
+        this.capacity = capacity;
     }
 }
